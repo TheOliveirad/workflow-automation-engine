@@ -15,7 +15,7 @@ discipline.
 The full terminal demo (batch mode + structured logging + JSONL storage)
 can be viewed here:
 
-[![asciicast](https://asciinema.org/a/803872.svg)](https://asciinema.org/a/803872)
+[![asciicast](https://asciinema.org/a/803875.svg)](https://asciinema.org/a/803875)
 
 This demonstration shows:
 

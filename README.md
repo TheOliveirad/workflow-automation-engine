@@ -10,6 +10,22 @@ discipline.
 
 ------------------------------------------------------------------------
 
+## CLI Demo
+
+The full terminal demo (batch mode + structured logging + JSONL storage)
+can be viewed here:
+
+[![asciicast](https://asciinema.org/a/803872.svg)](https://asciinema.org/a/803872)
+
+This demonstration shows:
+
+-   Batch processing (`--cities`)
+-   Structured JSON logging
+-   Deterministic append-only JSONL output
+-   End-to-end CLI execution
+
+------------------------------------------------------------------------
+
 ## What This Project Demonstrates
 
 This repository showcases patterns commonly used in:
@@ -40,51 +56,32 @@ flowchart TD
 
 Execution flow:
 
-CLI\
-→ Geocode (Nominatim, rate-limited + cached)\
-→ Fetch weather data (Open-Meteo API)\
-→ Retry wrapper with exponential backoff\
-→ Strict payload validation\
-→ Transform to stable internal schema\
-→ Append structured JSON output\
-→ Emit structured JSON logs
+CLI → Geocode (Nominatim, rate-limited + cached) →\
+Fetch weather data (Open-Meteo API) →\
+Retry wrapper with exponential backoff →\
+Strict payload validation →\
+Transform to stable internal schema →\
+Append structured JSON output →\
+Emit structured JSON logs
 
 ------------------------------------------------------------------------
 
-## Design Decisions
+## Key Engineering Decisions
 
-**Why JSONL instead of JSON?**\
-JSONL enables append-only writes, making it more suitable for automation
-jobs and batch pipelines.
+**JSONL instead of JSON** - Enables append-only writes - Suitable for
+automation jobs and batch pipelines
 
-**Why structured JSON logging?**\
-Machine-readable logs simplify observability and integration with
-monitoring systems.
+**Structured JSON logging** - Machine-readable - Easily integrated into
+monitoring systems
 
-**Why geocoding cache?**\
-Reduces unnecessary external calls and respects rate-limit policies.
+**Geocoding cache** - Prevents unnecessary external calls - Respects
+rate-limit policies
 
-**Why explicit validation layer?**\
-Protects downstream logic from schema drift and external API
-inconsistencies.
+**Explicit validation layer** - Protects downstream logic from schema
+drift
 
-**Why synchronous execution?**\
-This project prioritizes clarity and deterministic automation patterns
-over concurrency complexity.
-
-------------------------------------------------------------------------
-
-## Key Features
-
--   Modular architecture (clear separation of concerns)
--   Retry logic with exponential backoff
--   Rate-limit compliance (Nominatim 1 request/sec rule)
--   Persistent coordinate caching
--   Batch processing (`--cities file.txt`)
--   Cron-ready CLI design
--   Dockerized execution
--   Makefile-based developer shortcuts
--   Fully keyless public API usage
+**Synchronous execution** - Prioritizes determinism and operational
+clarity
 
 ------------------------------------------------------------------------
 
@@ -134,7 +131,7 @@ python cli.py --cities cities.txt --output storage.jsonl
 
 ------------------------------------------------------------------------
 
-## Docker Usage
+## Docker
 
 Build:
 
@@ -146,18 +143,6 @@ Run:
 
 ``` bash
 docker run --rm -v $(pwd):/app workflow-engine --city Lisbon --output storage.jsonl
-```
-
-------------------------------------------------------------------------
-
-## Makefile Shortcuts
-
-``` bash
-make run
-make batch
-make docker-build
-make docker-run
-make test
 ```
 
 ------------------------------------------------------------------------
@@ -185,20 +170,6 @@ make test
 
 ------------------------------------------------------------------------
 
-## Example Log Entry
-
-``` json
-{
-  "ts": "2026-02-28T14:44:45Z",
-  "level": "INFO",
-  "logger": "workflow",
-  "msg": "stored",
-  "city": "Lisbon"
-}
-```
-
-------------------------------------------------------------------------
-
 ## Exit Codes
 
   Code   Meaning
@@ -211,14 +182,6 @@ make test
 
 ------------------------------------------------------------------------
 
-## Automation Example (Cron)
-
-``` cron
-0 * * * * /usr/bin/python3 /path/to/cli.py --city Lisbon --output /path/to/storage.jsonl >> /path/to/cron.log 2>&1
-```
-
-------------------------------------------------------------------------
-
 ## Operational Philosophy
 
 This project emphasizes:
@@ -226,24 +189,12 @@ This project emphasizes:
 -   Deterministic execution
 -   Explicit failure handling
 -   Clean architectural boundaries
--   Minimal but realistic production patterns
 -   Reproducible containerized deployment
 
-It intentionally balances simplicity with professional engineering
-discipline.
-
-------------------------------------------------------------------------
-
-## Potential Extensions
-
--   Pluggable API providers
--   Database persistence layer
--   Async execution model
--   Metrics / observability integration
--   CI/CD pipeline
+It balances simplicity with realistic production engineering discipline.
 
 ------------------------------------------------------------------------
 
 ## License
 
-MIT License
+MIT
